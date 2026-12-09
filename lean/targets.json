@@ -24,6 +24,30 @@
           "value": "对每个 $n\\ge 2$，该公式给出偶置换与奇置换两组不动点数的 $(n-1)$ 次幂和之差。"
         }
       },
+      "review": {
+        "boundary_cases": "The first in-scope order is two and its exponent is one. Orders zero and one are excluded by 2 ≤ n. A permutation without fixed points contributes zero at the positive target exponent.",
+        "correspondence": {
+          "conclusion": "The integer alternating power difference of the identity matrix at the exponent n − 1 equals the integer cast of n! for every admissible n.",
+          "correspondence": "Relabel Fin n by i ↦ i + 1. Transport of permutations along this bijection preserves parity, fixed-point cardinalities, and thus the entire signed sum.",
+          "definitions": "The trace of the identity matrix times the permutation matrix counts fixed points. The target forms the integer sum over all permutations of their signs times the power of this count.",
+          "hypotheses": "The matrix order is an integer n ≥ 2. In the requested equality this bound ensures n − 1 is a positive exponent, as required by Definition 1.",
+          "reviewer": "site-review-QNXZ2YOmr8QLn8TkyH_2wnBf6qFFrM-GWYhE4_RnG2I",
+          "scope": "The statement contains the value equality of Conjecture 2 at its specified exponent. Conjecture 1 separately asks for the least positive degree with nonzero APD.",
+          "source_statement": "Kenichi Takemura, arXiv:2512.18169v1, §5.4, Conjecture 2, printed p. 4. Definition 1 and §§4.1–4.1.1 on p. 2 and §5.2.1 on p. 3 give the definitions."
+        },
+        "dependencies": "The target uses Mathlib permutation signs, finite sets and sums, integer powers, and natural factorial. Its imports and statement are independent of the TrureTuring proof.",
+        "domains": "The order and exponent are natural numbers in Lean. Permutations act on Fin n, and fixed-point counts, signs, powers, sums, and the final factorial are interpreted in ℤ.",
+        "evidence": {
+          "audit_sha256": "8ac7f95fe30af354a9668cc8fcc181004678b0f22b3896c690f04a9423fc41d1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a60b6cb25777750f2773ec3cf386f2abc18b5c589c1cb7e994f813ba72b48bff"
+        },
+        "nonvacuity": "At n = 2 both permutations occur. The identity contributes two and the transposition contributes zero, so the first in-scope equality reads 2 = 2!.",
+        "preparer": "site-publication-090ec170b945308b5f78a147f1115f797ed78452",
+        "reviewer": "site-review-QNXZ2YOmr8QLn8TkyH_2wnBf6qFFrM-GWYhE4_RnG2I",
+        "source_sha256": "5b87edd8e04c760ed23f1d24b4f5ec42992b6b5cec7786f675131bd1dd6fbf29",
+        "target_digest": "b4bac25746f44062fa647abf9c345a2a654b06d6cb32ddf83902077ab133face"
+      },
       "source": {
         "authors": [
           "Kenichi Takemura"
@@ -34,7 +58,7 @@
         "revision": "090ec170b945308b5f78a147f1115f797ed78452",
         "sha256": "5b87edd8e04c760ed23f1d24b4f5ec42992b6b5cec7786f675131bd1dd6fbf29"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b4bac25746f44062fa647abf9c345a2a654b06d6cb32ddf83902077ab133face"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The binder includes the order-two symmetric group and excludes orders zero and one through the implication premise.",
+      "clause": "order-and-symmetric-group",
+      "conclusion": "For each admissible order the target uses the corresponding group of all permutations and asks for the value of the identity-matrix APD.",
+      "definitions": "Fin n is the set of indices 0 through n − 1. The relabeling i ↦ i + 1 transports its permutation group to the symmetric group used in the paper.",
+      "dependencies": "The order bound uses natural-number order. The group is the type of self-equivalences of the finite index type.",
+      "hypotheses": "The single order condition 2 ≤ n is exactly the opening condition in Conjecture 2 and applies to the whole equality.",
+      "nonvacuity": "The premise holds at order two, where the group contains the identity and the transposition. Both are included in the sum.",
+      "quantifiers": "The implication sits under a universal natural-number binder and applies to every integer order n ≥ 2.",
+      "scope_and_credit": "Takemura specifies the symmetric group in §3 and the order threshold for the identity-matrix value in §5.4, Conjecture 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A derangement has an empty filtered set and gives zero. The identity permutation has every index in the filtered set and gives n.",
+      "clause": "identity-matrix-trace",
+      "conclusion": "The target's takemuraFixedPointCount agrees with the manuscript's trace statistic for each permutation individually.",
+      "definitions": "The diagonal entry selected from the identity matrix contributes one precisely when σ i = i. The integer cast of the filtered cardinality sums exactly these contributions.",
+      "dependencies": "Finset.univ supplies each index once. Decidable equality supports the filter and its cardinality is cast from ℕ to ℤ.",
+      "hypotheses": "The permutation acts on the same n indices used for the rows and columns of the identity matrix named in the manuscript.",
+      "nonvacuity": "At order two the two possible fixed-point counts are two for the identity and zero for the transposition.",
+      "quantifiers": "At each order the statistic is defined for every permutation of Fin n and checks every index in that finite type.",
+      "scope_and_credit": "Takemura defines the trace statistic in §4.1 and derives its fixed-point interpretation for Iₙ in §5.2.1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 2, the exponent is one. A fixed-point count of zero is raised to a positive power and contributes zero throughout the in-scope range.",
+      "clause": "signed-power-sum",
+      "conclusion": "The integer sum is exactly the even-permutation power sum minus the odd-permutation power sum for the identity-matrix statistic.",
+      "definitions": "Equiv.Perm.sign contributes integer +1 on even permutations and −1 on odd permutations. The power applies to the fixed-point count inside each term.",
+      "dependencies": "Mathlib supplies the finite sum over Equiv.Perm (Fin n), the integer cast of the permutation sign, and natural powers in ℤ.",
+      "hypotheses": "Definition 1 requires a positive exponent. The Lean helper takes a natural exponent, and the proposition supplies n − 1, which is positive by 2 ≤ n.",
+      "nonvacuity": "Order three at exponent two gives 9 from the identity, −3 from the three transpositions, and zero from the two three-cycles, for a total of 6.",
+      "quantifiers": "The finite sum includes every permutation of Fin n once. The statement specializes the exponent parameter to n − 1.",
+      "scope_and_credit": "Definition 1 supplies the signed sum, §4.1.1 gives the matrix notation and §5.2.1 applies it to the fixed-point function.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first instance is the equality APD at exponent one for I₂ equals 2!. Orders one and zero are outside the printed conjecture.",
+      "clause": "factorial-value",
+      "conclusion": "The proposition asserts that the signed power sum at n − 1 equals the positive integer n!, in the proof direction requested by the manuscript.",
+      "definitions": "Natural subtraction agrees with the source's integer difference n − 1 on the admitted range. The natural factorial is cast to the same integer ring as the sum.",
+      "dependencies": "The equality uses the two local definitions and Mathlib's natural factorial. The upstream theorem is needed by the solution adapter alone.",
+      "hypotheses": "The premise is solely 2 ≤ n. The paper states the earlier vanishing property separately through the least-degree claim of Conjecture 1.",
+      "nonvacuity": "The order-two instance computes to 2 = 2!, and factorial positivity means each asserted APD value is nonzero.",
+      "quantifiers": "The equality is required at the specified exponent for every natural order n satisfying the bound, including all orders beyond the numerical table.",
+      "scope_and_credit": "Takemura states this value formula as Conjecture 2 and gives checks through n = 10. The later proof is the pinned TrureTuring declaration resultValue.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a60b6cb25777750f2773ec3cf386f2abc18b5c589c1cb7e994f813ba72b48bff",
+  "repository": "lean4human/L4H-20261209-081355-BA98-TakemuraIdentityMatrixAPDFirstAppearanceValue",
+  "reviewer_operation": "site-review-QNXZ2YOmr8QLn8TkyH_2wnBf6qFFrM-GWYhE4_RnG2I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The anchored clauses account for the full signed sum in Definition 1, the matrix trace specialization to fixed points in §5.2.1, and every part of Conjecture 2 in §5.4. They establish the finite symmetric group, all admissible orders, the positive exponent n − 1, the integer arithmetic, and the exact factorial equality. Table 1 records computed instances. The least positive nonzero degree in Definition 2 is the subject of the separately numbered Conjecture 1.",
+  "source_digest": "5b87edd8e04c760ed23f1d24b4f5ec42992b6b5cec7786f675131bd1dd6fbf29",
+  "target_id": "proposition"
+}
